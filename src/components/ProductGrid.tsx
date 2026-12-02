@@ -56,12 +56,6 @@ export function ProductGrid({ initialCategory, hideCategoryTabs = false }: Produ
     const [isFilterOpen, setIsFilterOpen] = useState(false)
 
     useEffect(() => {
-        if (initialCategory) {
-            setActiveCategory(initialCategory.toLowerCase())
-        }
-    }, [initialCategory])
-
-    useEffect(() => {
         const fetch = async () => {
             setLoading(true)
             const data = await getProducts()

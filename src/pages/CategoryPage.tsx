@@ -27,7 +27,7 @@ export function CategoryPage() {
                 </p>
             </div>
 
-            <ProductGrid initialCategory={category} hideCategoryTabs={true} />
+            <ProductGrid key={category} initialCategory={category} hideCategoryTabs={true} />
         </section>
     )
 }

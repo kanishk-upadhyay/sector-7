@@ -77,7 +77,7 @@ export function CartPage() {
     const uniqueUnhostedCalibers = Array.from(new Set(unhostedMunitions.map(m => m.caliber)))
 
     const handleGenerateManifest = () => {
-        const orderId = `SEC7-${Math.floor(100000 + Math.random() * 900000)}`
+        const orderId = `SEC7-${100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)}`
         const newManifest: ManifestData = {
             orderId,
             timestamp: new Date().toISOString().replace('T', ' ').substring(0, 19) + ' UTC',
